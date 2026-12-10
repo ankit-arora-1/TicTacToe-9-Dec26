@@ -35,4 +35,12 @@ public class GameController {
         return game.getGameStatus();
     }
 
+    public void undo(Game game) {
+        game.undo();
+    }
+
+    public Player getWinner(Game game) {
+        return game.getWinner();
+    }
+
 }

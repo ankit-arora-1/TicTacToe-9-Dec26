@@ -6,12 +6,15 @@ public class Player {
     private Long id;
     private Symbol symbol;
     private String name;
+    private PlayerType playerType;
+
     private Scanner scanner;
 
     public Player(Long id, Symbol symbol, String name) {
         this.id = id;
         this.symbol = symbol;
         this.name = name;
+        this.playerType = PlayerType.HUMAN;
         this.scanner = new Scanner(System.in);
     }
 
@@ -40,7 +43,7 @@ public class Player {
     }
 
     // TODO: Maybe this input logic can be a part of the client
-    public Move makeMove() {
+    public Move makeMove(Board board) {
         System.out.println("Please enter the row where you want to make the move (0 based index)");
         int row = scanner.nextInt();
 

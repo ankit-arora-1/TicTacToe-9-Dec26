@@ -171,7 +171,7 @@ public class Game {
         Player currentMovePlayer = players.get(nextPlayerIndex);
         System.out.println("It is " + currentMovePlayer.getName() + "'s turn. Make you move.");
 
-        Move move = currentMovePlayer.makeMove();
+        Move move = currentMovePlayer.makeMove(board);
         if(!validate(move)) {
             System.out.println("Invalid move. Please try again.");
             return;
@@ -190,7 +190,12 @@ public class Game {
         Move validatedMove = new Move(cellToUpdate, currentMovePlayer);
         moves.add(validatedMove);
 
-        // TODO: check winner
+        if(checkWinner(move)) {
+            gameStatus = GameStatus.WIN;
+            winner = currentMovePlayer;
+        } else if(moves.size() == board.getSize() * board.getSize()) {
+            gameStatus = GameStatus.DRAW;
+        }
 
     }
 
@@ -208,5 +213,37 @@ public class Game {
 
         return true;
     }
+
+    private boolean checkWinner(Move move) {
+        for(WinningStrategy winningStrategy: winningStrategies) {
+            if(winningStrategy.checkWinner(move, board)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void undo() {
+        if(moves.size() == 0) {
+            System.out.println("No moves to undo");
+            return;
+        }
+
+        Move lastMove = moves.get(moves.size() - 1);
+        moves.remove(lastMove);
+
+        Cell cell = lastMove.getCell();
+        cell.setPlayer(null);
+        cell.setCellState(CellState.EMPTY);
+
+        for(WinningStrategy winningStrategy: winningStrategies) {
+            winningStrategy.handleUndo(lastMove, board);
+        }
+
+        nextPlayerIndex -= 1;
+        nextPlayerIndex = (nextPlayerIndex + players.size()) % players.size();
+    }
+
 
 }
