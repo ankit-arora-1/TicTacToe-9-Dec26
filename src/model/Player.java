@@ -2,6 +2,7 @@ package model;
 
 import java.util.Scanner;
 
+// TODO: Create child for human and bot
 public class Player {
     private Long id;
     private Symbol symbol;
@@ -40,7 +41,7 @@ public class Player {
     }
 
     // TODO: Maybe this input logic can be a part of the client
-    public Move makeMove() {
+    public Move makeMove(Board board) {
         System.out.println("Please enter the row where you want to make the move (0 based index)");
         int row = scanner.nextInt();
 

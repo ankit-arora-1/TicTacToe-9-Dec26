@@ -35,4 +35,8 @@ public class GameController {
         return game.getGameStatus();
     }
 
+    public Player getWinner(Game game) {
+        return game.getWinner();
+    }
+
 }

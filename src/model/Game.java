@@ -171,7 +171,7 @@ public class Game {
         Player currentMovePlayer = players.get(nextPlayerIndex);
         System.out.println("It is " + currentMovePlayer.getName() + "'s turn. Make you move.");
 
-        Move move = currentMovePlayer.makeMove();
+        Move move = currentMovePlayer.makeMove(board);
         if(!validate(move)) {
             System.out.println("Invalid move. Please try again.");
             return;
@@ -190,8 +190,22 @@ public class Game {
         Move validatedMove = new Move(cellToUpdate, currentMovePlayer);
         moves.add(validatedMove);
 
-        // TODO: check winner
+        if(checkWinner(move)) {
+            gameStatus = GameStatus.WIN;
+            winner = currentMovePlayer;
+        } else if(moves.size() == board.getSize() * board.getSize()) {
+            gameStatus = GameStatus.DRAW;
+        }
+    }
 
+    public boolean checkWinner(Move move) {
+        for(WinningStrategy winningStrategy: winningStrategies) {
+            if(winningStrategy.checkWinner(move, board)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public boolean validate(Move move) {

@@ -1,10 +1,10 @@
 import controller.GameController;
 import exceptions.BotCountException;
 import exceptions.PlayerCountException;
-import model.Game;
-import model.GameStatus;
-import model.Player;
-import model.Symbol;
+import model.*;
+import strategy.ColWinningStrategy;
+import strategy.DiagonalWinningStrategy;
+import strategy.RowWinningStrategy;
 import strategy.WinningStrategy;
 
 import java.util.ArrayList;
@@ -15,12 +15,15 @@ public class Client {
         GameController gameController = new GameController();
 
         Player abhishek = new Player(1L, new Symbol('X'), "Abhi");
-        Player yatan = new Player(2L, new Symbol('O'), "Yatan");
+        Player yatan = new Bot(2L, new Symbol('O'), "Yatan", BotDifficultyLevel.EASY);
         List<Player> players = new ArrayList<>();
         players.add(abhishek);
         players.add(yatan);
 
         List<WinningStrategy> winningStrategies = new ArrayList<>();
+        winningStrategies.add(new RowWinningStrategy());
+        winningStrategies.add(new ColWinningStrategy());
+        winningStrategies.add(new DiagonalWinningStrategy());
 
 
         // TODO: Think about creating DTO classes
@@ -36,8 +39,13 @@ public class Client {
             gameController.makeMove(game);
         }
 
-        System.out.println();
-
+        if(gameController.getGameStatus(game).equals(GameStatus.WIN)) {
+            gameController.printBoard(game);
+            Player player = gameController.getWinner(game);
+            System.out.println(player.getName() + " is the winner");
+        } else if(gameController.getGameStatus(game).equals(GameStatus.DRAW)) {
+            System.out.println("Game drawn");
+        }
 
     }
 }
